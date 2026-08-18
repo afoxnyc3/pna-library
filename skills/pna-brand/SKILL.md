@@ -1,3 +1,17 @@
+---
+name: pna-brand
+description: >
+  Source-of-truth design system for all Principal & Agent client deliverables. Defines brand
+  colors, typography, and the report and slide templates used for anything client-facing.
+  Trigger on: starting any client-facing HTML report, dossier, or deck; building any
+  P&A-branded document; checking brand compliance before generating visual output; using
+  report-template-light.html or slides-template-light.html; "brand guidelines", "P&A brand",
+  "make this on-brand", "client-facing report".
+version: 1.0.0
+author: Alex / Principal & Agent
+tags: [brand, design-system, templates, client-deliverables]
+---
+
 # pna-brand
 
 Source-of-truth design system for all Principal & Agent client deliverables.
