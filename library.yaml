@@ -342,8 +342,16 @@ library:
 
     # ── Session & Memory Management ──────────────────────────────────────────
     - name: agent-session-summary
-      description: Structured end-of-session handoff. Saves to ~/dev/projects/rnd/deepagents/sessions/. Use /wrap.
+      description: Structured end-of-session summary template (completed, decisions, lessons learned, resume prompt). Filled by /wrap.
       source: ~/.claude/skills/agent-session-summary/SKILL.md
+
+    - name: session-state
+      description: Deterministic session facts for /prime and /wrap - repo/PR/CI snapshot, what changed since session start, handoff location (~/.claude/handoffs/), and save-plan (which uncommitted changes are this session's).
+      source: ~/.claude/skills/session-state/SKILL.md
+
+    - name: lessons-router
+      description: Routes session lessons to CLAUDE.md / ADR / memory / issue / skill fix; shared files only with approval, memory-only when unattended.
+      source: ~/.claude/skills/lessons-router/SKILL.md
 
     - name: session-log
       description: Write a durable session log capturing completed work, findings, open questions, next steps.
@@ -774,10 +782,10 @@ library:
   prompts:
 
     - name: wrap
-      description: End-of-session summary and publish. Saves local handoff file via agent-session-summary, then publishes HTML artifact to pna-sessions.vercel.app and notifies via Telegram.
-      source: ~/.claude/commands/wrap.md
+      description: End-of-session routine - session facts, summary with lessons and resume prompt, lessons routing, commit + push of this session's changes, handoff for the next /prime; publishes to pna-sessions + Telegram for ClaudeClaw agents or with --publish.
+      source: ~/.claude/skills/wrap/SKILL.md
       skill: ~/.claude/skills/wrap/SKILL.md
-      requires: [skill:agent-session-summary]
+      requires: [skill:session-state, skill:agent-session-summary, skill:lessons-router]
 
 # ── Community Catalog ─────────────────────────────────────────────────────────
 # External skill repositories tracked for reference. Not installed by default.
